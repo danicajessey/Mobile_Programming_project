@@ -7,7 +7,6 @@ import com.example.myapplication.databinding.ItemPostBinding
 
 class PostAdapter(private val posts: List<Post>, private val clickListener: (Post) -> Unit) :
     RecyclerView.Adapter<PostAdapter.PostViewHolder>() {
-
     inner class PostViewHolder(val binding: ItemPostBinding) :
         RecyclerView.ViewHolder(binding.root)
 

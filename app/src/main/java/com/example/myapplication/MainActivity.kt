@@ -2,7 +2,7 @@ package com.example.myapplication
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.content.Intent // Import for navigation
+import android.content.Intent
 import android.util.Log
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.myapplication.databinding.ActivityMainBinding
@@ -25,33 +25,20 @@ class MainActivity : AppCompatActivity() {
 
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
 
-        // *** START: DEFINITION OF THE CLICK LISTENER ***
-
-        // This function defines what happens when the button in PostAdapter is clicked.
         val postClickListener: (Post) -> Unit = { postItem ->
             Log.d("ClickDebug", "Clicked item ID: ${postItem.id}")
-            // 1. Create an Intent to open the DetailActivity
             val intent = Intent(this, PostDetail::class.java).apply {
                 putExtra("POST_ID", postItem.id)
             }
-            startActivity(intent) // 3. Start the new Activity (page)
+            startActivity(intent)
         }
 
-        // *** END: DEFINITION OF THE CLICK LISTENER ***
-
-        // Fetch data using HttpURLConnection
         lifecycleScope.launch {
             val posts = fetchPosts()
-
-            // Pass the data list AND the clickListener function to the adapter.
-            // ONLY ONE ADAPTER SETTING LINE IS NEEDED.
             binding.recyclerView.adapter = PostAdapter(posts, clickListener = postClickListener)
-
-            // REMOVE THIS LINE: binding.recyclerView.adapter = PostDetail(details)
         }
     }
 
-    // (fetchPosts function remains unchanged)
     private suspend fun fetchPosts(): List<Post> = withContext(Dispatchers.IO) {
         val url = URL("https://jsonplaceholder.typicode.com/comments")
         val connection = url.openConnection() as HttpURLConnection
@@ -74,7 +61,6 @@ class MainActivity : AppCompatActivity() {
                     )
                 )
             }
-
         } finally {
             connection.disconnect()
         }
